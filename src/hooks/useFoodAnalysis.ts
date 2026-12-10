@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { api } from '../api/axios'
+import { api, getErrorMessage } from '../api/axios'
 
-interface FoodAnalysisResult {
+export interface FoodAnalysisResult {
 	name: string
 	calories: number
 	protein: number
@@ -13,31 +13,26 @@ interface FoodAnalysisResult {
 export const useFoodAnalysis = () => {
 	const [isLoading, setIsLoading] = useState(false)
 	const [result, setResult] = useState<FoodAnalysisResult | null>(null)
+	const [error, setError] = useState<string | null>(null)
 
 	const analyzeFood = async (file: File) => {
 		setIsLoading(true)
+		setError(null)
 		const formData = new FormData()
 		formData.append('image', file)
 
 		try {
-			const response = await api.post('/food/analyze', formData, {
-				headers: { 'Content-Type': 'multipart/form-data' }
-			})
+			const response = await api.post<FoodAnalysisResult>(
+				'/food/analyze',
+				formData
+			)
 			setResult(response.data)
-		} catch (error) {
-			console.warn('Backend not connected. Using fake AI analysis.')
-			setResult({
-				name: 'Chicken with rice',
-				calories: 630,
-				protein: 45,
-				carbs: 63,
-				fat: 15,
-				portion: 350
-			})
+		} catch (err) {
+			setError(getErrorMessage(err, 'Failed to analyze food image.'))
 		} finally {
 			setIsLoading(false)
 		}
 	}
 
-	return { analyzeFood, isLoading, result }
+	return { analyzeFood, isLoading, result, error }
 }

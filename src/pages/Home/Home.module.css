@@ -15,6 +15,34 @@
 	color: #5e5e5e;
 }
 
+.errorText {
+	font-size: 16px;
+	color: #b91c1c;
+	margin: 12px 0 20px;
+}
+
+.errorBanner {
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	color: #b91c1c;
+	padding: 12px 16px;
+	border-radius: 12px;
+	font-size: 14px;
+	font-weight: 600;
+	margin-bottom: 16px;
+}
+
+.retryBtn {
+	background: #151515;
+	color: #ffffff;
+	border: none;
+	border-radius: 10px;
+	padding: 10px 20px;
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
 .card {
 	background: #ffffff;
 	border: 1px solid #e0e0e0;
@@ -202,4 +230,31 @@
 
 .planLink:hover {
 	text-decoration: underline;
+}
+
+.waterBtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	background: #151515;
+	color: #ffffff;
+	border: none;
+	border-radius: 12px;
+	padding: 10px 16px;
+	font-size: 16px;
+	font-weight: 700;
+	cursor: pointer;
+	margin-top: auto;
+	font-family: inherit;
+	transition: background-color 0.2s ease;
+}
+
+.waterBtn:hover:not(:disabled) {
+	background: #333333;
+}
+
+.waterBtn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
 }

@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react'
-import { api } from '../api/axios'
+import { useCallback, useEffect, useState } from 'react'
+import { api, getErrorMessage } from '../api/axios'
 
-interface DashboardData {
+export interface DashboardData {
 	caloriesIntake: number
 	caloriesGoal: number
 	waterLiters: number
@@ -10,34 +10,78 @@ interface DashboardData {
 	aiAdvice: string
 }
 
+interface HydrationResponse {
+	liters: number
+	totalTodayLiters: number
+}
+
 export const useDashboard = () => {
 	const [data, setData] = useState<DashboardData | null>(null)
 	const [isLoading, setIsLoading] = useState(true)
+	const [isHydrating, setIsHydrating] = useState(false)
 	const [error, setError] = useState<string | null>(null)
+	const [hydrationError, setHydrationError] = useState<string | null>(null)
+
+	const fetchDashboardData = useCallback(async () => {
+		setIsLoading(true)
+		setError(null)
+		try {
+			const response = await api.get<DashboardData>('/dashboard/today')
+			setData(response.data)
+		} catch (err) {
+			setError(getErrorMessage(err, 'Failed to load dashboard data.'))
+		} finally {
+			setIsLoading(false)
+		}
+	}, [])
 
 	useEffect(() => {
-		const fetchDashboardData = async () => {
+		let cancelled = false
+		const loadInitialDashboard = async () => {
 			try {
-				const response = await api.get('/dashboard/today')
-				setData(response.data)
+				const response = await api.get<DashboardData>('/dashboard/today')
+				if (!cancelled) {
+					setData(response.data)
+					setError(null)
+				}
 			} catch (err) {
-				setError('Backend not connected, using mock data')
-				setData({
-					caloriesIntake: 1230,
-					caloriesGoal: 2100,
-					waterLiters: 1.8,
-					proteinGrams: 145,
-					workoutMinutes: 45,
-					aiAdvice:
-						'Today try to get the most of your protein goal by dairy products...'
-				})
+				if (!cancelled) {
+					setError(getErrorMessage(err, 'Failed to load dashboard data.'))
+				}
 			} finally {
-				setIsLoading(false)
+				if (!cancelled) {
+					setIsLoading(false)
+				}
 			}
 		}
 
-		fetchDashboardData()
+		loadInitialDashboard()
+		return () => {
+			cancelled = true
+		}
 	}, [])
 
-	return { data, isLoading, error }
+	const addWater = async (liters: number) => {
+		setIsHydrating(true)
+		setHydrationError(null)
+		try {
+			await api.post<HydrationResponse>('/hydration', { liters })
+			const response = await api.get<DashboardData>('/dashboard/today')
+			setData(response.data)
+		} catch (err) {
+			setHydrationError(getErrorMessage(err, 'Failed to log water intake.'))
+		} finally {
+			setIsHydrating(false)
+		}
+	}
+
+	return {
+		data,
+		isLoading,
+		isHydrating,
+		error,
+		hydrationError,
+		refreshDashboard: fetchDashboardData,
+		addWater
+	}
 }

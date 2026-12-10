@@ -52,7 +52,58 @@
 
 .topbarActions {
 	display: flex;
+	align-items: center;
 	gap: 30px;
+}
+
+.notificationWrapper {
+	position: relative;
+}
+
+.actionBtn {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 18px;
+	font-weight: 700;
+	color: #151515;
+	cursor: pointer;
+	background: none;
+	border: none;
+	padding: 6px 10px;
+	border-radius: 8px;
+	font-family: inherit;
+}
+
+.actionBtn:hover {
+	background-color: #dcdcdc;
+}
+
+.notificationPopover {
+	position: absolute;
+	top: calc(100% + 10px);
+	right: 0;
+	width: 280px;
+	background: #ffffff;
+	border: 1px solid #d1d1d1;
+	border-radius: 12px;
+	padding: 16px;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+	z-index: 20;
+	text-align: left;
+}
+
+.notificationTitle {
+	font-size: 15px;
+	font-weight: 700;
+	color: #151515;
+	margin-bottom: 6px;
+}
+
+.notificationText {
+	font-size: 13px;
+	line-height: 1.4;
+	color: #5e5e5e;
 }
 
 .actionItem {
@@ -63,6 +114,7 @@
 	font-weight: 700;
 	color: #151515;
 	cursor: pointer;
+	text-decoration: none;
 }
 
 .topIcon {

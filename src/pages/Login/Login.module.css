@@ -2,7 +2,8 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	height: 100vh;
+	min-height: 100vh;
+	padding: 20px;
 	background: #f9fafb;
 }
 
@@ -11,8 +12,36 @@
 	padding: 40px;
 	border-radius: 16px;
 	width: 100%;
-	max-width: 400px;
+	max-width: 440px;
 	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.modeTabs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	background: #f3f4f6;
+	padding: 4px;
+	border-radius: 10px;
+	margin-bottom: 24px;
+}
+
+.modeTab {
+	border: none;
+	background: transparent;
+	padding: 8px 12px;
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #6b7280;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.activeTab {
+	background: #fff;
+	color: #151515;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .title {
@@ -26,4 +55,39 @@
 	color: #6b7280;
 	margin-bottom: 24px;
 	font-size: 14px;
+}
+
+.nameRow {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.errorBox {
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	color: #b91c1c;
+	padding: 10px 12px;
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 500;
+	margin-bottom: 16px;
+}
+
+.switchText {
+	margin-top: 20px;
+	text-align: center;
+	font-size: 14px;
+	color: #6b7280;
+}
+
+.switchBtn {
+	background: none;
+	border: none;
+	color: #151515;
+	font-weight: 600;
+	cursor: pointer;
+	padding: 0;
+	font-size: 14px;
+	text-decoration: underline;
 }

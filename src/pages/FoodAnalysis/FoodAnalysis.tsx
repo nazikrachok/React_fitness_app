@@ -5,11 +5,13 @@ import { useFoodAnalysis } from '../../hooks/useFoodAnalysis'
 import styles from './FoodAnalysis.module.css'
 
 export const FoodAnalysis: React.FC = () => {
-	const { analyzeFood, isLoading, result } = useFoodAnalysis()
+	const { analyzeFood, isLoading, result, error } = useFoodAnalysis()
 
 	const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		if (e.target.files && e.target.files[0]) {
-			analyzeFood(e.target.files[0])
+		const file = e.target.files?.[0]
+		if (file) {
+			analyzeFood(file)
+			e.target.value = ''
 		}
 	}
 
@@ -25,11 +27,17 @@ export const FoodAnalysis: React.FC = () => {
 					<input
 						type='file'
 						id='file-upload'
+						data-testid='food-file-input'
 						className={styles.fileInput}
 						onChange={handleFileChange}
 						accept='image/*'
+						disabled={isLoading}
 					/>
-					<label htmlFor='file-upload' className={styles.uploadLabel}>
+					<label
+						htmlFor='file-upload'
+						className={styles.uploadLabel}
+						data-testid='food-upload-label'
+					>
 						<FiCamera className={styles.cameraIcon} />
 						<span>
 							{isLoading ? 'Analyzing...' : 'Take a photo or upload one'}
@@ -37,15 +45,29 @@ export const FoodAnalysis: React.FC = () => {
 					</label>
 				</div>
 
+				{error && (
+					<div className={styles.errorBanner} data-testid='food-error'>
+						{error}
+					</div>
+				)}
+
 				{result ? (
-					<div className={styles.analysisInfo}>
-						<h3 className={styles.infoTitle}>Analysis Result: {result.name}</h3>
+					<div className={styles.analysisInfo} data-testid='food-result-card'>
+						<h3 className={styles.infoTitle} data-testid='food-result-name'>
+							Analysis Result: {result.name}
+						</h3>
 						<ul className={styles.infoList}>
-							<li>Portion: {result.portion} g</li>
-							<li>Calories: {result.calories} kcal</li>
-							<li>Protein: {result.protein} g</li>
-							<li>Carbs: {result.carbs} g</li>
-							<li>Fat: {result.fat} g</li>
+							<li data-testid='food-result-portion'>
+								Portion: {result.portion} g
+							</li>
+							<li data-testid='food-result-calories'>
+								Calories: {result.calories} kcal
+							</li>
+							<li data-testid='food-result-protein'>
+								Protein: {result.protein} g
+							</li>
+							<li data-testid='food-result-carbs'>Carbs: {result.carbs} g</li>
+							<li data-testid='food-result-fat'>Fat: {result.fat} g</li>
 						</ul>
 					</div>
 				) : (
